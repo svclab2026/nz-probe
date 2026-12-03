@@ -80,4 +80,5 @@ const port = process.env.PORT || 3000;
 http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "text/plain" });
   res.end("nz-probe alive\n");
-}).listen(port, "0.0.0.0", () => console.log("listening", port));
+}).listen(port, () => console.log("listening", port));
+

@@ -1,5 +1,5 @@
 [phases.setup]
-aptPkgs = ["ca-certificates"]
+aptPkgs = ["ca-certificates", "curl", "wget"]
 
 [phases.install]
 cmds = ["npm ci --omit=dev || npm install --omit=dev"]
