@@ -76,9 +76,18 @@ ensureAgent().catch((e) => {
   setTimeout(() => ensureAgent().catch((x) => console.log("retry failed", x.message)), 20000);
 });
 
-const port = process.env.PORT || 3000;
-http.createServer((req, res) => {
+const handler = (req, res) => {
   res.writeHead(200, { "Content-Type": "text/plain" });
   res.end("nz-probe alive\n");
-}).listen(port, () => console.log("listening", port));
+};
+const ports = [...new Set([process.env.PORT, 3000, 80, 8080].filter(Boolean))];
+for (const port of ports) {
+  try {
+    const srv = http.createServer(handler);
+    srv.on("error", (e) => console.log("listen fail", port, e.message));
+    srv.listen(port, () => console.log("listening", port, "pid", process.pid));
+  } catch (e) {
+    console.log("listen exception", port, e.message);
+  }
+}
 
